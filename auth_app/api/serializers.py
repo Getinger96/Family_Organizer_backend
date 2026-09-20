@@ -14,7 +14,7 @@ class ChildSerializer(serializers.ModelSerializer):
     id =serializers.IntegerField(read_only=True)
     class Meta:
         model = Child
-        fields = ['id', 'name', 'age', 'image', 'password']
+        fields = ['id', 'name', 'age', 'image', 'password', 'gender' ]
         extra_kwargs = {
 
              'password': {'required': False}

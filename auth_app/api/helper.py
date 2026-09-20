@@ -16,7 +16,8 @@ def get_child_data(children_data):
         "id": i,
            "name": child["name"],
         "age": child["age"], 
-        "gender": child["gender"]
+        "gender": child["gender"], 
+        "birthdate": child["birthdate"]
         })
         
     return new_child_list

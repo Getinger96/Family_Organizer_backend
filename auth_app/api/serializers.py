@@ -6,7 +6,7 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from auth_app.models import User, Child
 from django.contrib.auth import authenticate
 from .token import  generate_random_token
-
+from datetime import date, datetime
 
 
 
@@ -14,11 +14,23 @@ class ChildSerializer(serializers.ModelSerializer):
     id =serializers.IntegerField(read_only=True)
     class Meta:
         model = Child
-        fields = ['id', 'name', 'age', 'image', 'password', 'gender' ]
+        fields = ['id', 'name', 'age', 'image', 'password', 'gender', 'birthdate' ]
         extra_kwargs = {
 
              'password': {'required': False}
         }
+        
+    def validate_birthdate(self, value):
+        """Check that the birth date is not in the future."""
+        today = date.today()
+        fifth_birthday = value.replace(year=value.year + 5)
+        if value > today:
+            raise serializers.ValidationError("The birth date cannot be in the future.")
+        
+        if fifth_birthday > today:
+            raise serializers.ValidationError("The child must be at least 5 years old.")
+
+        return value
         
         
     
@@ -128,7 +140,6 @@ class LoginParentSerializer(TokenObtainPairSerializer):
         model = User
         fields = ['email', 'password']
         extra_kwargs = {
-
              'password': {'write_only': True},  'email': {'required': True}
         }
         

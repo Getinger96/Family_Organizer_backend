@@ -30,6 +30,7 @@ class Child(models.Model):
     name = models.CharField(max_length=100)
     image = models.ImageField(upload_to='child_images/', blank=True, null=True)
     gender = models.CharField(  max_length=10,choices=Gender.choices, default=Gender.BOY )
+    birthdate = models.DateField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.name} - Child of {self.parent.username}"

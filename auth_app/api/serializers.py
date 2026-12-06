@@ -33,7 +33,15 @@ class ChildSerializer(serializers.ModelSerializer):
         return value
         
         
-    
+    def update(self, instance, validated_data):
+        instance.name = validated_data.get("name", instance.name)
+        instance.age = validated_data.get("coagede", instance.age)
+        instance.image = validated_data.get("image", instance.image)
+        instance.gender = validated_data.get("gender", instance.gender)
+        instance.birthdate = validated_data.get("birthdate", instance.birthdate)
+        instance.save()
+        return instance
+        
             
 
 

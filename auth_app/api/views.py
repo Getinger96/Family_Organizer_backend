@@ -1,5 +1,5 @@
 
-from auth_app.api.serializers import Registrationserializer, LoginParentSerializer
+from auth_app.api.serializers import Registrationserializer, LoginParentSerializer, ChildSerializer
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
 )
@@ -12,6 +12,10 @@ from .helper import get_child_data, sendingEmail
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.conf import settings
+from rest_framework.views import APIView
+from django.shortcuts import get_object_or_404
+from auth_app.models import User, Child
+
 
 class RegistrationView(generics.CreateAPIView):
     """
@@ -84,3 +88,15 @@ class LoginParentView(TokenObtainPairView):
         response.set_cookie(
             key="refresh_token", value=refresh, httponly=True, secure=True, samesite="Lax")
         return response
+    
+    
+class ChildView(APIView):
+    queryset = Child.objects.all()
+    def get(self, request, pk, format=None):
+        child = get_object_or_404(Child, pk=pk)
+        serializer = ChildSerializer(child,data=request.data,partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            
